@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clocking-verify"
+version = "0.1.1"
+description = "Evidence-first clean-room verifier for the Clocking reproduction bundle"
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+clocking-verify = "clocking_verify.verifier:main"
+
+[tool.setuptools.packages.find]
+include = ["clocking_verify*"]

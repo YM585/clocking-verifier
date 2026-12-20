@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "paper": "The Clocking Problem",
+  "paper_version": "v1.22",
+  "kernel_release": "r10",
+  "bundle_sha256": "a77da8bfaae2e3e020e5918803ec0ff2a284d8a9cff1dca51736bdd2f4f8f2b1",
+  "identifier_probe": {
+    "actual_declarations": 22,
+    "namespace_prefixes": ["Clocking.LExt"],
+    "meaning": "The probe checks declaration availability after a successful build; it does not widen their theorem statements."
+  },
+  "claims": [
+    {
+      "claim_id": "T1.transcript_form",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.T1_imaging"],
+      "evidence": "direct silent-member proof in the pinned Lean sources",
+      "not_covered": ["T1 timing clause", "general group-membership reduction", "frontier as the source of impossibility"]
+    },
+    {
+      "claim_id": "Figure6.uniform_agreement",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.figure6_uniform_agreement"],
+      "evidence": "uniform agreement on valid transcripts",
+      "not_covered": ["termination", "unrestricted ecological T2"]
+    },
+    {
+      "claim_id": "T2.conditional_round_bound",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.ct_t2_conditional_conclusion_roundRobin"],
+      "evidence": "conditional conclusion with explicit progress, delivery, window, detector and coordinator assumptions",
+      "not_covered": ["discharge of scheduler/RB/network assumptions", "ecological necessity"]
+    },
+    {
+      "claim_id": "CT.structural_archivability",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.ct_bounded_archivable_with_ctJudge", "Clocking.ctJudge_acceptance_not_full_validity"],
+      "evidence": "CtJudge-related structural results; reported axioms include Classical.choice",
+      "not_covered": ["full protocol validity", "signature verification", "institutional finality"]
+    },
+    {
+      "claim_id": "T3.core_conditional",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.T3Core.t3_conditional_conclusion", "Clocking.T3Core.minimal_external_input_necessity"],
+      "evidence": "conditional T3-Core conclusion and logical discriminator necessity",
+      "not_covered": ["unrestricted T3", "communication complexity lower bound", "minimum bits", "sufficient construction"]
+    },
+    {
+      "claim_id": "T3.crash_live_recorder",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.T3Core.t3_core_impossible_of_views_live", "Clocking.T3Core.crashed_recorder_response_is_not_live"],
+      "evidence": "live-gated crash semantics; permanently stopped recorders are not obliged to respond",
+      "not_covered": ["a response obligation for permanently crashed recorders"]
+    },
+    {
+      "claim_id": "E4.locality_and_cut",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.T3Core.stepper_locality_is_vacuous", "Clocking.T3Core.cut_not_recoverable_from_view"],
+      "evidence": "local readability and non-recoverability are separate formal results",
+      "not_covered": ["cross-execution shared stepper", "concrete fair scheduler"]
+    },
+    {
+      "claim_id": "E5.fixed_exogenous_schedule",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.T3Consensus.no_online_twoParty_consensus", "Clocking.T3Consensus.no_online_bounded_finality_twoParty"],
+      "evidence": "negation of a universal service guarantee on the fixed exogenous execution model",
+      "not_covered": ["classical FLP valency full proof", "standard reliable FIFO interpretation"]
+    },
+    {
+      "claim_id": "E6.structured_underwriting",
+      "status": "machine_checked",
+      "lean_identifiers": ["Clocking.LExt.no_local_underwriting_of_externalViolation"],
+      "evidence": "good acceptance, sameView transfer, bad acceptance and instability contradiction",
+      "not_covered": ["proof or discharge of L_EXT", "elimination of every local underwriting definition"]
+    },
+    {
+      "claim_id": "L_EXT",
+      "status": "open_axiom_conjecture",
+      "lean_identifiers": ["Clocking.L_EXT"],
+      "evidence": "explicit axiom declaration in Clocking/Theorems.lean; no proved theorem is certified as using it",
+      "not_covered": ["truth proof", "discharge", "complete ecological formalization"]
+    },
+    {
+      "claim_id": "unrestricted_T1_T2_T3",
+      "status": "not_covered",
+      "lean_identifiers": [],
+      "evidence": "none claimed by the release",
+      "not_covered": ["unrestricted ecological T1/T2/T3"]
+    },
+    {
+      "claim_id": "deployment_examples",
+      "status": "illustrative_not_general_proof",
+      "lean_identifiers": [],
+      "evidence": "paper examples are bounded illustrations, not universal deployment evidence",
+      "not_covered": ["all agent fleets", "all protocols", "commercial readiness"]
+    }
+  ]
+}

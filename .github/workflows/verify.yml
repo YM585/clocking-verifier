@@ -1,0 +1,53 @@
+name: clocking-verifier
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean toolchains
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.36.0
+          elan toolchain install leanprover/lean4:v4.37.1
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Real positive and negative vectors
+        run: |
+          python3 tests/run_vectors.py \
+            --bundle fixtures/Clocking_Paper1_v1.22_r10_20261219.zip \
+            --lean-bin "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean" \
+            --wrong-lean-bin "$HOME/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean" \
+            --output evidence/ci-vectors
+      - name: Sorry and unexpected-axiom policy probe
+        run: |
+          python3 tests/run_source_policy_probe.py \
+            --bundle fixtures/Clocking_Paper1_v1.22_r10_20261219.zip \
+            --lean-bin "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean" \
+            --output evidence/source-policy-probe
+      - name: Direct sorryAx regression
+        run: |
+          python3 tests/run_direct_sorry_ax_probe.py \
+            --bundle fixtures/Clocking_Paper1_v1.22_r10_20261219.zip \
+            --lean-bin "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean" \
+            --output evidence/direct-sorry-ax
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clocking-verifier-evidence
+          path: evidence/
+          if-no-files-found: warn

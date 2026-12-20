@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clocking Verify Evidence",
+  "type": "object",
+  "required": [
+    "schema_version", "verifier", "verifier_version", "verifier_source_sha256",
+    "started_at", "finished_at", "profile", "bundle", "bundle_sha256",
+    "expected_sha256", "overall_status", "overall_scope", "checks", "logs"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "verifier": {"const": "clocking-verify"},
+    "verifier_version": {"type": "string"},
+    "verifier_source_sha256": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": "string", "format": "date-time"},
+    "profile": {"enum": ["clocking-r10", "generic"]},
+    "bundle": {"type": "string"},
+    "bundle_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "expected_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "overall_status": {"$ref": "#/$defs/status"},
+    "overall_scope": {"const": "artifact integrity and explicitly listed reproduction checks only"},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_id", "status", "scope", "reason", "required", "details"],
+        "properties": {
+          "check_id": {"type": "string"},
+          "status": {"$ref": "#/$defs/status"},
+          "scope": {"type": "string"},
+          "reason": {"type": "string"},
+          "required": {"type": "boolean"},
+          "details": {"type": "object"}
+        }
+      }
+    },
+    "logs": {
+      "type": "object",
+      "required": ["stdout_sha256", "stderr_sha256", "stderr_bytes"],
+      "properties": {
+        "stdout_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "stderr_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "stderr_bytes": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "status": {"enum": ["supports", "contradicts", "inconclusive", "not_run"]}
+  }
+}
