@@ -1,5 +1,19 @@
 # clocking-verify
 
+**A minimal independent re-verifier for a Lean 4 formalization bundle.** Give it a ZIP plus a hash you obtained from an *independent* channel; it rebuilds the development from a tree with no leftover `.olean`, runs the audit, and exports evidence a third party can re-check.
+
+Companion artifact to *The Clocking Problem: Formal Boundaries for Imaging and Conditional Termination in Open Agent Ecologies* (Ming Yan, 2026).
+Paper (archived v1.5): [10.5281/zenodo.25467923](https://doi.org/10.5281/zenodo.25467923) · Concept DOI: [10.5281/zenodo.24886144](https://doi.org/10.5281/zenodo.24886144) · Case audit: [10.5281/zenodo.25440086](https://doi.org/10.5281/zenodo.25440086)
+
+> ### Open reproduction challenge: can you make it return the wrong verdict?
+> Break one of the four verdicts (`supports` / `contradicts` / `inconclusive` / `not_run`), or make the audit pass on a bundle that should not pass.
+> **[Join the challenge → Discussions #1](https://github.com/YM585/clocking-verifier/discussions/1)**
+> Current status: **no external reproduction yet** — external-user trials and external CI are recorded as `not_run`, and will stay that way until someone actually runs it.
+
+**Fastest path in:** [Environment and run](#环境与运行) (Python ≥3.10, Lean 4.36.0, no third-party dependencies, offline by default) · [Release v0.1.1 ZIP](https://github.com/YM585/clocking-verifier/releases/tag/v0.1.1) · [What this does *not* prove](#已实现的检查)
+
+---
+
 论文一公开工件的最小独立复验器，当前版本 `0.1.1`。
 
 **Scoped verification: PASS for the published checks under Lean 4.36.0 and verifier v0.1.1. This is not a production-security certification. External CI and external-user trials: not_run.** The v0.1.0 release was rejected and is not inherited; the two blocking defects (direct `sorryAx`, timeout misclassification) are closed in v0.1.1. The independent review is an AI-assisted review separate from the execution workflow, not a human audit or third-party certification; its report is at `reviews/v0.1.1_independent_PASS.md`.
