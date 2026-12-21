@@ -10,7 +10,7 @@ Paper (archived v1.5): [10.5281/zenodo.25467923](https://doi.org/10.5281/zenodo.
 > **[Join the challenge → Discussions #1](https://github.com/YM585/clocking-verifier/discussions/1)**
 > Current status: **no external reproduction yet** — external-user trials and external CI are recorded as `not_run`, and will stay that way until someone actually runs it.
 
-**Fastest path in:** [Environment and run](#环境与运行) (Python ≥3.10, Lean 4.36.0, no third-party dependencies, offline by default) · [Release v0.1.1 ZIP](https://github.com/YM585/clocking-verifier/releases/tag/v0.1.1) · [What this does *not* prove](#已实现的检查)
+**Fastest path in:** [Environment and run](#环境与运行) (Python ≥3.10, Lean 4.36.0, no third-party dependencies, offline by default) · [Release v0.1.1 ZIP](https://github.com/YM585/clocking-verifier/releases/tag/v0.1.1) · [Implemented checks](#已实现的检查) · [What it does *not* prove](#四种裁决状态)
 
 ---
 
