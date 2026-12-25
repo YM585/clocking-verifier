@@ -26,10 +26,11 @@
     },
     {
       "claim_id": "T2.conditional_round_bound",
-      "status": "machine_checked",
+      "status": "statement_machine_checked_premises_inconsistent",
       "lean_identifiers": ["Clocking.ct_t2_conditional_conclusion_roundRobin"],
       "evidence": "conditional conclusion with explicit progress, delivery, window, detector and coordinator assumptions",
-      "not_covered": ["discharge of scheduler/RB/network assumptions", "ecological necessity"]
+      "not_covered": ["satisfiability of the current premises: a subset is jointly inconsistent, so the theorem holds only vacuously", "discharge of scheduler/RB/network assumptions", "ecological necessity"],
+      "see": "KNOWN_ISSUES.md"
     },
     {
       "claim_id": "CT.structural_archivability",

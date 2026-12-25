@@ -142,6 +142,7 @@ PYTHONPATH=. python3 tests/run_direct_sorry_ax_probe.py \
 
 ## 已知边界
 
+- **T2 条件轮次界（2026-12-25 起标注）**：定理陈述已机检，但其当前前提被后续机检审计证明不能同时成立，结论仅为空泛成立；详见 [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md)。冻结工件的 `supports` 裁决含义不变。
 - 复验器会执行经外部哈希固定的 `build_clean.py`；这不是对任意不可信 ZIP 的安全沙箱。请只在一次性或 CI 环境中运行已确认来源的包。
 - 静态扫描不是完整的 Lean 恶意代码分析器；定理与公理结论仍以真实构建和审计为准。
 - 本轮不重新编译论文 PDF；包内 PDF 的哈希属于完整性检查，LaTeX 排版结论另有冻结记录。

@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | T1 transcript form | 已机检 | `Clocking.T1_imaging` | T1 timing clause；一般 group-membership 形式归约 |
 | Figure 6 uniform agreement | 已机检 | `Clocking.figure6_uniform_agreement` | termination；unrestricted T2 |
-| T2 conditional round bound | 已机检 | `Clocking.ct_t2_conditional_conclusion_roundRobin` | 调度、RB、网络等前提的消解 |
+| T2 conditional round bound | 定理陈述已机检；**当前接口下前提不相容，结论仅为空泛成立**（见 `KNOWN_ISSUES.md`） | `Clocking.ct_t2_conditional_conclusion_roundRobin` | 前提的可满足性；修正后的接口与非空泛模型（未发布） |
 | CtJudge structural archivability | 已机检 | `Clocking.ct_bounded_archivable_with_ctJudge` | 完整协议有效性、签名验证、制度最终性 |
 | T3-Core 条件结论 | 已机检 | `Clocking.T3Core.t3_conditional_conclusion` | unrestricted T3 |
 | Minimal External Input | 已机检 | `Clocking.T3Core.minimal_external_input_necessity` | 通信复杂度下界、最小比特、充分构造 |
