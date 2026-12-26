@@ -147,7 +147,7 @@ PYTHONPATH=. python3 tests/run_direct_sorry_ax_probe.py \
 - 静态扫描不是完整的 Lean 恶意代码分析器；定理与公理结论仍以真实构建和审计为准。
 - 本轮不重新编译论文 PDF；包内 PDF 的哈希属于完整性检查，LaTeX 排版结论另有冻结记录。
 - 本机 pdfLaTeX 的 0 overfull 属执行方报告；小李对同一引擎记为 `not_run`，Tectonic 的 2 个 overfull 属跨引擎兼容性备注。
-- 代码按 Apache-2.0 许可发布（见 `LICENSE`）；第三方材料沿用各自许可证。署名、公开渠道和发布时间仍待教授确认。
+- **许可证（自下一版本起）**：本仓库源代码按 **AGPL-3.0** 发布（见 `LICENSE`）；商业闭源使用需另行取得商业许可，见 [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md)。v0.1.1 及之前版本按 Apache-2.0 发布，不受本次变更影响。论文、Zenodo 归档和 Lean 形式化包属于学术成果，沿用各自学术许可，不受 AGPL 约束。第三方材料沿用各自许可证。署名、公开渠道和发布时间仍待教授确认。
 
 ## 论文一冻结基线
 
